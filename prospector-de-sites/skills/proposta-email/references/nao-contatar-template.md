@@ -1,11 +1,11 @@
-﻿# NÃ£o contatar
+# Não contatar
 
-Leads que pediram para nÃ£o receber mais e-mails, ou que devem ser evitados
-por outro motivo (endereÃ§o invÃ¡lido, exclusÃ£o manual).
+Leads que pediram para não receber mais e-mails, ou que devem ser evitados
+por outro motivo (endereço inválido, exclusão manual).
 
-Este arquivo Ã© consultado ANTES de qualquer envio, em `/proposta`, `/followup`
-e `/prospectar`. NÃ£o remova linhas daqui â€” um pedido de saÃ­da Ã© definitivo.
+Este arquivo é consultado ANTES de qualquer envio, em `/proposta`, `/followup`
+e `/prospectar`. Não remova linhas daqui — um pedido de saída é definitivo.
 
-| E-mail | NegÃ³cio | Data do pedido | Como pediu |
+| E-mail | Negócio | Data do pedido | Como pediu |
 | --- | --- | --- | --- |
 

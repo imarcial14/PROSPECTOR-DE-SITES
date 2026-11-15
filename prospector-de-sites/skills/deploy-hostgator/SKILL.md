@@ -7,6 +7,8 @@ description: Esta skill deve ser usada ao publicar páginas na hospedagem HostGa
 
 Publicar páginas em `public_html/[pastaBase]/[slug]/` e garantir a URL pública `https://[dominio]/[pastaBase]/[slug]/` funcionando.
 
+Use esta skill quando `publicacao.provedor` no config for `hostgator` ou estiver ausente. Se for `netlify`, use a skill `deploy-netlify`. Os scripts do publicador em `references/` servem aos dois provedores: eles leem `publicacao.provedor` e escolhem sozinhos.
+
 ## Credenciais
 
 Tudo vem de `prospector-config.json` (bloco `hostgator`): `usuario`, `dominio`, `servidor`, `senha`, `pastaBase` (padrão `clientes`). **A senha vive SÓ nesse arquivo, no computador do usuário — nunca é digitada no chat, nunca é exibida em nenhuma saída, log ou comando mostrado ao usuário.** Se a senha estiver vazia, oriente o usuário: dashboard → aba Configurações → Conexão HostGator → colar a senha e salvar (ou editar o arquivo na mão). Nunca pelo chat.

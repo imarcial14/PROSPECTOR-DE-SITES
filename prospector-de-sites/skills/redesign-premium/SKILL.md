@@ -18,6 +18,49 @@ Criar uma NOVA VERSÃO da página do cliente — não uma página nova. O client
 7. **Editor sempre.** Todo redesign gera junto o `sites/[slug]/[slug]-editor.html` (camada de edição de `references/editor-visual.md`) — nunca entregar página sem a versão editável.
 8. **Comparador sempre.** Todo lote de redesign termina com `comparar.html` na raiz da pasta conectada, gerado a partir de `references/comparador-template.html` (substituir `__CLIENTES__` pelo array JSON; mesclar com clientes já existentes). A entrega padrão de cada cliente são 3 arquivos: página + editor + aba no comparador.
 
+## Referências visuais (etapa obrigatória antes de escrever o HTML)
+
+O visual não pode sair só do repertório do modelo, senão todas as páginas ficam parecidas. Antes de cada página, monte a referência com três fontes, nesta ordem.
+
+### 1. Estilo-base no Refero Styles
+
+- Abra `references/referencias-por-nicho.md` e veja os estilos indicados para o nicho do lead.
+- Abra a página do estilo pelo Claude in Chrome (o sandbox pode bloquear acesso direto). Se aparecer "Style not found", procure o estilo pelo nome em https://styles.refero.design (a busca aceita marca, mood, cor, tipografia ou URL) e corrija a URL no arquivo de referências.
+- Se o usuário tiver plano pago do Refero com o MCP conectado, use as ferramentas do MCP em vez do navegador.
+- Escolha **um** estilo-base por cliente, pelo posicionamento (popular, intermediário, alto padrão) e pela família de cores do cliente. No mesmo lote, não repita o estilo-base entre clientes do mesmo nicho.
+- **O que pegar do estilo:** par de fontes (pelos substitutos do Google Fonts que a página indica), escala tipográfica, espaçamento entre seções, largura máxima, raio de borda, regra de sombra, ritmo das seções (faixas cheias, alternância claro/escuro), tratamento de botões, rótulos e cards, e a lista "Do / Don't".
+- **O que nunca pegar:** a paleta, que vem do cliente pela regra 3, nem textos, imagens, logos ou qualquer elemento que torne a página reconhecível como o site de origem. A referência dá a gramática visual, não a cara.
+
+### 2. Fonte do logo do cliente
+
+- Se o logo do cliente tem texto, tente identificar a fonte: pelo Font in Logo (https://fontinlogo.com) quando for marca conhecida, ou por comparação visual com o Google Fonts.
+- Se a fonte existir no Google Fonts e combinar com o estilo-base, use-a nos títulos, para a página falar com a mesma voz do logo. Se não existir, use a mais próxima do Google Fonts.
+- O logo continua sendo a imagem original (regra 2). A fonte nunca serve para redesenhar ou "limpar" o logo.
+- Se o logo é só símbolo, ou a fonte não pode ser identificada com segurança, fique com o par de fontes do estilo-base.
+
+### 3. Ícones
+
+- Use Lucide (https://lucide.dev), copiando o SVG inline no HTML. Nada de script ou CDN, para manter o arquivo único (regra 5).
+- **Licença:** o Lucide permite uso comercial (licença ISC; alguns ícones herdados do Feather são MIT). As duas licenças pedem que o aviso de copyright acompanhe as cópias, e o SVG inline é uma cópia entregue a quem abre a página. Por isso, coloque no `<head>` um comentário HTML com o aviso completo da licença, copiado do arquivo `LICENSE` do repositório lucide-icons/lucide. Não é preciso crédito visível na página.
+- Uma família só, com a mesma espessura de traço (`stroke-width`) e o mesmo tamanho na página inteira. O ícone acompanha o texto e nunca substitui informação.
+- Não use emoji como ícone de serviço.
+
+### Registro
+
+Salve `sites/[slug]/referencias.md` com quatro itens:
+1. Estilo-base (nome e URL).
+2. Fonte do logo identificada, ou "não identificada".
+3. Par de fontes final.
+4. Toda decisão que diverge do estilo-base ou do padrão estético, com o motivo.
+
+Com isso dá para repetir o que funcionou e explicar a escolha se o cliente perguntar. Se o estilo-base funcionou bem, acrescente o nicho e o cliente em `references/referencias-por-nicho.md`.
+
+### Precedência
+
+Regras invioláveis > estilo-base > padrão estético (abaixo).
+
+Quando o estilo-base pede algo que quebra uma regra, a regra vence e a referência se adapta. Exemplos: fonte paga sem substituto no Google Fonts, 3 ou mais famílias, layout que estoura no celular, contraste abaixo de AA, estilo sem cor de marca.
+
 ## Estrutura da página (adaptar à profissão)
 
 1. **Hero**: nome + especialidade, promessa clara em 1 linha, CTA primário (WhatsApp) visível sem rolar, foto do profissional/clínica.
@@ -42,16 +85,21 @@ O texto do site novo NUNCA é o texto do site velho colado. Reescreva tudo com t
 
 ## Barra de qualidade estrutural (o "profissional de verdade")
 
-A página pronta deve parecer feita por um estúdio de design — teste honesto: colocada ao lado de um template premium do nicho (clínicas/consultórios de alto padrão), ela não pode dever nada. Isso significa: grid consistente (mesmo espaçamento entre TODAS as seções), alinhamento impecável, alternância de ritmo entre seções (fundo claro/escuro/acento, largura cheia/contida), imagens com tratamento coerente (mesmo raio de borda, mesma temperatura), tipografia com no máximo 2 famílias e escala harmônica, e nenhuma seção "órfã" que pareça colada de outro site.
+A página pronta deve parecer feita por um estúdio de design — teste honesto: colocada ao lado de um template premium do nicho (clínicas/consultórios de alto padrão) e da página do estilo-base no Refero, ela não pode dever nada. Isso significa: grid consistente (mesmo espaçamento entre TODAS as seções), alinhamento impecável, alternância de ritmo entre seções (fundo claro/escuro/acento, largura cheia/contida), imagens com tratamento coerente (mesmo raio de borda, mesma temperatura), tipografia com no máximo 2 famílias e escala harmônica, e nenhuma seção "órfã" que pareça colada de outro site.
 
 ## Padrão estético
 
-- Tipografia: uma serifada elegante para títulos (Playfair Display, Fraunces, Lora) + uma sans limpa para corpo (Inter, Sora, DM Sans), pesos 400/600. Hierarquia forte: h1 ≥ 40px desktop / 30px mobile.
-- Espaçamento generoso: seções com 80-120px de respiro vertical desktop; nada encostado.
-- Paleta: 1 cor da marca + neutros quentes + 1 tom de destaque para CTA. Contraste AA no mínimo.
+**Itens fixos (valem sempre, com ou sem estilo-base):**
+- Hierarquia forte: h1 ≥ 40px desktop / 30px mobile. No máximo 2 famílias de fonte, ambas do Google Fonts.
+- Paleta: 1 cor da marca do cliente + neutros + 1 tom de destaque para CTA. Contraste AA no mínimo.
 - Botão de WhatsApp flutuante fixo no canto inferior direito.
-- Micro-toques premium: bordas 12-16px, sombras suaves, transições de 0.2s em hovers. Sem carrosséis, sem animações pesadas, sem JS além do essencial.
-- Velocidade: página deve abrir instantânea — sem bibliotecas, sem fontes além de 2 famílias.
+- Sem carrosséis, sem animações pesadas, sem JS além do essencial.
+- Velocidade: a página deve abrir instantânea, sem bibliotecas.
+
+**Padrões (usados só quando o estilo-base não define o item):**
+- Tipografia: uma serifada elegante para títulos (Playfair Display, Fraunces, Lora) + uma sans limpa para corpo (Inter, Sora, DM Sans), pesos 400/600.
+- Espaçamento generoso: seções com 80-120px de respiro vertical desktop; nada encostado.
+- Micro-toques: bordas 12-16px, sombras suaves, transições de 0.2s em hovers. Se o estilo-base pede raio 0 ou nenhuma sombra, siga o estilo-base.
 
 ## Checklist final (obrigatório antes de entregar)
 
@@ -62,6 +110,9 @@ A página pronta deve parecer feita por um estúdio de design — teste honesto:
 - [ ] Título e meta description preenchidos com nome + especialidade + cidade
 - [ ] Comparação com o original: todo conteúdo importante do site antigo está presente
 - [ ] Logo e fotos ORIGINAIS do cliente presentes na página nova
+- [ ] Estilo-base do Refero aplicado sem copiar paleta, textos, imagens ou marca de terceiros, e `sites/[slug]/referencias.md` salvo
+- [ ] No máximo 2 famílias de fonte, ambas do Google Fonts
+- [ ] Ícones em SVG inline de uma única família, sem script ou CDN, com o aviso de licença num comentário no `<head>`
 - [ ] `[slug]-editor.html` gerado e `comparar.html` atualizado
 
 ## Editor visual e comparador

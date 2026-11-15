@@ -1,30 +1,30 @@
 {
-  "name": "arrecheneto-plugins",
+  "name": "prospector-iran",
   "owner": {
-    "name": "Helio Arreche"
+    "name": "Iran Marcial"
   },
   "metadata": {
-    "description": "Plugins de IA para negócios do Helio Arreche",
-    "version": "2.1.0",
-    "autoUpdate": true
+    "description": "Prospector de Sites (fork de ArrecheNeto/PROSPECTOR-DE-SITES) com publicação grátis no Netlify e referências visuais por nicho",
+    "version": "2.2.0"
   },
   "plugins": [
     {
       "name": "prospector-de-sites",
       "source": "./prospector-de-sites",
-      "description": "Prospecção semi-automática com CRM local: encontra negócios bem avaliados com sites ruins no Google Maps, redesenha as páginas com estética premium (editor visual + comparador antes/depois), publica na HostGator sozinho (publicador automático + HTTPS), envia proposta anti-spam com página-capa personalizada via Gmail, faz follow-up, lê as respostas e gera contrato em Word travado — tudo administrado num dashboard local com kanban e financeiro. Comece pelo /setup.",
+      "description": "Prospecção semi-automática com CRM local: encontra negócios bem avaliados com sites ruins no Google Maps, redesenha as páginas com estética premium guiada por referências visuais (editor visual + comparador antes/depois), publica as prévias de graça no Netlify ou na HostGator (publicador automático + HTTPS), envia proposta anti-spam com página-capa via Gmail, faz follow-up, lê as respostas e gera contrato em Word travado. Comece pelo /setup.",
       "author": {
-        "name": "Helio Arreche"
+        "name": "Helio Arreche · adaptação Iran Marcial"
       },
       "keywords": [
-        "prospeccao",
-        "landing-page",
-        "redesign",
-        "hostgator",
-        "google-maps",
-        "gmail",
         "crm",
-        "dashboard"
+        "dashboard",
+        "gmail",
+        "google-maps",
+        "hostgator",
+        "landing-page",
+        "netlify",
+        "prospeccao",
+        "redesign"
       ]
     }
   ]

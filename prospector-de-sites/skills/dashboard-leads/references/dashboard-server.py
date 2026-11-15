@@ -65,7 +65,11 @@ class App(SimpleHTTPRequestHandler):
             hg = dict(cfg.get('hostgator', {}))
             hg['senhaDefinida'] = bool(hg.get('senha'))
             hg.pop('senha', None)  # a senha NUNCA sai do arquivo
-            return self._json(200, {'contratante': cfg.get('contratante', {}), 'hostgator': hg})
+            nf = dict(cfg.get('netlify', {}))
+            nf['tokenDefinido'] = bool(nf.get('token'))
+            nf.pop('token', None)  # o token NUNCA sai do arquivo
+            return self._json(200, {'contratante': cfg.get('contratante', {}), 'hostgator': hg,
+                                    'netlify': nf, 'publicacao': cfg.get('publicacao', {})})
         if self.path.split('?')[0] == '/api/leads':
             c = conexao(); c.row_factory = sqlite3.Row
             rows = [dict(r) for r in c.execute('SELECT * FROM leads').fetchall()]; c.close()
@@ -83,7 +87,24 @@ class App(SimpleHTTPRequestHandler):
     def do_PUT(self):
         if self.path.split('?')[0] == '/api/config':
             cfg = ler_config(); corpo = self._corpo()
-            if 'contratante' in corpo or 'hostgator' in corpo:
+            if any(k in corpo for k in ('contratante', 'hostgator', 'netlify', 'publicacao')):
+                if 'publicacao' in corpo:
+                    pv = str(corpo['publicacao'].get('provedor', '')).lower()
+                    if pv in ('netlify', 'hostgator'):
+                        cfg['publicacao'] = dict(cfg.get('publicacao', {}), provedor=pv)
+                if 'netlify' in corpo:
+                    nf = cfg.get('netlify', {})
+                    for k, v in corpo['netlify'].items():
+                        if not isinstance(v, str): continue
+                        v = v.strip()
+                        if k == 'token' and v == '': continue  # em branco = mantém o atual
+                        if k == 'siteNome': v = v.lower()
+                        nf[k] = v
+                    if nf.get('siteNome') and not nf.get('dominio'):
+                        nf['dominio'] = nf['siteNome'] + '.netlify.app'
+                    nf.setdefault('pastaBase', 'clientes')
+                    nf.setdefault('limiteDeploysMes', '15')
+                    cfg['netlify'] = nf
                 if 'contratante' in corpo:
                     ct = cfg.get('contratante', {})
                     ct.update({k: v for k, v in corpo['contratante'].items() if isinstance(v, str)})
