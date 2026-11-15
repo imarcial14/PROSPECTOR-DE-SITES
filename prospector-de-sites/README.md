@@ -1,12 +1,12 @@
-# Prospector de Sites — v2.2.0
+# Prospector de Sites — v2.3.0
 
-Prospecção semi-automática de clientes com sites ruins: acha, redesenha, publica e oferta.
+Prospecção semi-automática de clientes com sites ruins ou sem site: acha, redesenha (ou cria do zero), publica e oferta.
 
 ## O ciclo
 
 1. `/setup` — roda uma vez: assinatura, nichos padrão, onde publicar (Netlify grátis ou HostGator), com teste de publicação.
-2. `/prospectar [nicho] [cidade]` — busca no Google Maps negócios nota ≥ 4.7 com site fraco e gera `leads.md` com e-mail, motivo e ranking (padrão: 10 leads).
-3. `/redesenhar` — recria as páginas dos 5+ melhores leads com estética premium, mantendo o conteúdo, logo e paleta reais do cliente.
+2. `/prospectar [nicho] [cidade]` — busca no Google Maps negócios nota ≥ 4.7 com site fraco (oferta redesign) ou sem site próprio (oferta site do zero) e gera `leads.md` com contato, motivo e ranking (padrão: 10 leads).
+3. `/redesenhar` — recria as páginas dos 5+ melhores leads com estética premium, mantendo o conteúdo, logo e paleta reais do cliente; para quem não tem site, cria a página a partir do perfil do Google e do Instagram, sem inventar nada.
 4. `/editor [cliente]` — gera versão editável no navegador (textos e imagens) com exportação da página final.
 5. `/publicar [cliente|todos]` — sobe no Netlify (`previas-seunome.netlify.app/clientes/[slug]/`, grátis, um deploy por lote) ou na HostGator (`dominio.com/clientes/[slug]/`), gera a página-capa de apresentação (antes/depois personalizado, `proposta.html`) e só conclui com HTTPS validado.
 6. `/proposta [cliente|todos]` — escreve o e-mail (rapport, sem preço), passa pela checklist anti-spam e cria o rascunho no Gmail com a página-capa como único link.
@@ -35,4 +35,4 @@ Tudo na pasta conectada: `prospector-config.json` (preferências e credenciais �
 
 ## Como atualizar
 
-No chat: `/plugin marketplace update prospector-iran` e reinicie o app (versão certa: 2.2.0).
+No chat: `/plugin marketplace update prospector-iran` e reinicie o app (versão certa: 2.3.0).

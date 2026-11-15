@@ -20,6 +20,7 @@ Colete:
 - **Nichos padrão de prospecção**: sugira nutricionistas, psicólogos, advogados e psiquiatras como ponto de partida, mas deixe o usuário editar livremente.
 - **Cidade/região padrão**.
 - **Leads qualificados por busca**: padrão 10.
+- **Ofertas**: quais leads buscar. Padrão: as duas — `redesign` (tem site ruim, proposta por e-mail) e `zero` (não tem site próprio, proposta por WhatsApp ou e-mail). Alternativas: só redesign, ou só site do zero.
 - **Modo de envio da proposta**: padrão "criar rascunho no Gmail para revisão" (recomendado). Alternativa: enviar direto.
 
 ## 4. Onde publicar as prévias
@@ -61,7 +62,7 @@ Salve tudo em `prospector-config.json` na pasta conectada, neste formato:
 ```json
 {
   "assinatura": { "nome": "", "apresentacao": "", "whatsapp": "" },
-  "prospeccao": { "nichos": ["nutricionistas", "psicologos", "advogados", "psiquiatras"], "cidade": "", "leadsPorBusca": 10 },
+  "prospeccao": { "nichos": ["nutricionistas", "psicologos", "advogados", "psiquiatras"], "cidade": "", "leadsPorBusca": 10, "ofertas": ["redesign", "zero"] },
   "envio": { "modo": "rascunho" },
   "publicacao": { "provedor": "netlify" },
   "netlify": { "siteNome": "", "dominio": "", "token": "", "pastaBase": "clientes", "limiteDeploysMes": "15" },

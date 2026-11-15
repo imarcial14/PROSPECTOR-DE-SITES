@@ -21,6 +21,10 @@ Verifique respostas às propostas enviadas e atualize o pipeline.
 
 Ofereça deixar isso automático com uma tarefa agendada do Cowork: "quer que eu verifique as respostas todo dia de manhã e deixe o dashboard atualizado?" — se aceitar, crie a tarefa agendada diária que executa este comando.
 
+## Leads abordados por WhatsApp
+
+Leads com `obs` contendo "Proposta via WhatsApp" não aparecem no Gmail. Liste-os à parte no resumo ("sem como verificar daqui: [nomes]") e pergunte ao usuário se algum respondeu. A mesma classificação vale para o que ele contar, inclusive pedido de saída.
+
 ## Regras
 
 - NUNCA marque `fechado` sozinho — fechamento envolve preço/acordo; apenas o usuário confirma (aí registre `valor`).

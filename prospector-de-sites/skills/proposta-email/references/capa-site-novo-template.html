@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Um site para __NOME_CLIENTE__</title>
+<style>
+  :root{--bg:#FAF9F5;--ink:#1F1E1D;--muted:#6b6963;--acc:#C15F3C;--card:#fff;--line:#e6e2d8}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .stage{width:min(1560px,96vw);margin:0 auto}
+  header{padding:56px 0 30px;text-align:center}
+  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:14px}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,4.5vw,44px);font-weight:600;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--acc)}
+  .sub{color:var(--muted);max-width:600px;margin:16px auto 0;font-size:17px}
+  .autor{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;color:var(--muted);font-size:14px}
+  .autor b{color:var(--ink)}
+  .fatos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:820px;margin:30px auto 34px}
+  .fato{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-align:left}
+  .fato b{display:block;font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:600}
+  .fato span{color:var(--muted);font-size:14px}
+  .frame{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 40px rgba(31,30,29,.08)}
+  .frame .bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);background:#f4f2ec}
+  .dot{width:10px;height:10px;border-radius:50%;background:#d9d4c7}
+  .bar span{font-size:12px;color:var(--muted);margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  iframe{display:block;width:100%;height:80vh;min-height:520px;border:0;background:#fff}
+  .cta{text-align:center;padding:44px 0 64px}
+  .cta p{color:var(--muted);max-width:540px;margin:0 auto 20px}
+  .btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:15px 34px;border-radius:12px;font-size:16px}
+  .btn:hover{background:#a94f30}
+  .micro{font-size:13px;color:var(--muted);margin-top:10px}
+  footer{border-top:1px solid var(--line);padding:22px 0 34px;text-align:center;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Preparado especialmente para</div>
+    <h1>__NOME_CLIENTE__, este pode ser o <em>seu site</em></h1>
+    <p class="sub">Montei com as informações que você já mostra no Google. Já está no ar, em caráter de demonstração — abra também no celular.</p>
+    <div class="autor">Feito por <b>__AUTOR__</b> · __APRESENTACAO__</div>
+  </header>
+  <div class="fatos">
+    <div class="fato"><b>__NOTA__ ★</b><span>nota média</span></div>
+    <div class="fato"><b>__AVALIACOES__</b><span>avaliações no Google</span></div>
+    <div class="fato"><b>Hoje</b><span>__PRESENCA_ATUAL__</span></div>
+  </div>
+</div>
+<div class="stage">
+  <div class="frame">
+    <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>__URL_NOVA__</span></div>
+    <iframe src="__URL_NOVA__" title="Site de __NOME_CLIENTE__"></iframe>
+  </div>
+</div>
+<div class="wrap">
+  <div class="cta">
+    <p>Se gostou, me chama — te explico como funciona colocar no ar com o seu próprio endereço e ajustar o que quiser.</p>
+    <a class="btn" href="https://wa.me/__WHATSAPP__?text=Oi%2C%20__AUTOR_URL__!%20Vi%20o%20site%20que%20voc%C3%AA%20preparou%20e%20quero%20conversar." target="_blank" rel="noopener">Conversar no WhatsApp</a>
+    <div class="micro">Sem compromisso — a demonstração fica no ar para você avaliar com calma.</div>
+  </div>
+</div>
+<footer>Esta página é uma apresentação privada criada por __AUTOR__ para __NOME_CLIENTE__, com informações do perfil público no Google. Nenhum dado é coletado aqui.</footer>
+<!--
+TEMPLATE DA CAPA PARA LEADS SEM SITE (oferta "site do zero": siteAntigo vazio, motivo [SITE DO ZERO]).
+Leads de redesign continuam usando capa-proposta-template.html (antes/depois).
+
+PLACEHOLDERS (substituir todos antes de publicar):
+__NOME_CLIENTE__     nome do profissional/negócio (ex.: Nichole Ramos)
+__AUTOR__            nome do usuário (config assinatura.nome)
+__AUTOR_URL__        nome do usuário URL-encoded para o texto do wa.me
+__APRESENTACAO__     apresentação curta (config assinatura.apresentacao)
+__WHATSAPP__         WhatsApp do USUÁRIO no formato 55DDDNUMERO (config assinatura.whatsapp)
+__URL_NOVA__         URL pública https da página nova (https://dominio/clientes/[slug]/)
+__NOTA__             nota do Google com vírgula (ex.: 5,0)
+__AVALIACOES__       número de avaliações do Google (ex.: 147)
+__PRESENCA_ATUAL__   presença atual, curta e sem julgamento (ex.: "só o perfil do Google e o Instagram",
+                     "só o link de WhatsApp no Google", "o domínio antigo está fora do ar")
+Publicar como proposta.html na MESMA pasta do site novo: [pastaBase]/[slug]/proposta.html
+-->
+</body>
+</html>

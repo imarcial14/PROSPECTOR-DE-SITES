@@ -31,8 +31,8 @@
 <body>
 <div class="wrap">
   <h1>📘 Manual — Prospector de Sites</h1>
-  <div class="versao">Versão 2.2.0</div>
-  <p>Este plugin acha clientes com sites ruins no Google Maps, refaz as páginas com padrão profissional, publica na sua hospedagem e envia a proposta — e você administra tudo num painel (CRM) que roda no seu computador, de graça.</p>
+  <div class="versao">Versão 2.3.0</div>
+  <p>Este plugin acha clientes com sites ruins — ou sem site nenhum — no Google Maps, refaz (ou cria) as páginas com padrão profissional, publica na sua hospedagem e envia a proposta — e você administra tudo num painel (CRM) que roda no seu computador, de graça.</p>
 
   <div class="toc">
     <b>Neste manual:</b><br>
@@ -75,16 +75,16 @@
   <h2 id="ciclo">3. O ciclo completo (6 passos + 3 automáticos)</h2>
   <table>
     <tr><th>Comando</th><th>O que faz</th></tr>
-    <tr><td><span class="cmd">/prospectar</span></td><td>Varre o Google Maps: negócios nota ≥ 4.7 com site fraco E e-mail público. Gera planilha no Google Sheets + alimenta o dashboard.</td></tr>
-    <tr><td><span class="cmd">/redesenhar</span></td><td>Recria as páginas dos melhores leads (5+ por lote) mantendo conteúdo, fotos e logo REAIS. Entrega: página + editor visual + comparador antes/depois.</td></tr>
+    <tr><td><span class="cmd">/prospectar</span></td><td>Varre o Google Maps: negócios nota ≥ 4.7 e 40+ avaliações com site fraco E e-mail público (redesign) ou sem site próprio E WhatsApp público (site do zero). Gera planilha no Google Sheets + alimenta o dashboard.</td></tr>
+    <tr><td><span class="cmd">/redesenhar</span></td><td>Recria as páginas dos melhores leads (5+ por lote) mantendo conteúdo, fotos e logo REAIS — ou cria do zero, com o que o cliente já mostra no perfil do Google e no Instagram. Entrega: página + editor visual + comparador antes/depois.</td></tr>
     <tr><td><span class="cmd">/editor</span></td><td>Quer mexer em texto ou foto? Abre a versão editável no navegador — clica, edita, exporta.</td></tr>
     <tr><td><span class="cmd">/publicar</span></td><td>Sobe página + capa de apresentação no Netlify ou na HostGator e valida o HTTPS (cadeado).</td></tr>
-    <tr><td><span class="cmd">/proposta</span></td><td>Escreve o e-mail (elogio real + defeito objetivo + link da capa), passa na checklist anti-spam e deixa o rascunho no Gmail.</td></tr>
+    <tr><td><span class="cmd">/proposta</span></td><td>Escreve o e-mail (elogio real + defeito objetivo + link da capa), passa na checklist anti-spam e deixa o rascunho no Gmail. Lead sem site e sem e-mail recebe uma mensagem de WhatsApp pronta: você clica no link e envia do seu celular.</td></tr>
     <tr><td><span class="cmd">/respostas</span></td><td>Lê o Gmail e move sozinho no painel quem respondeu. Dica: peça pro Claude agendar todo dia às 9h.</td></tr>
     <tr><td><span class="cmd">/followup</span></td><td>3+ dias sem resposta? Gera o lembrete gentil (1 por cliente, nunca repete).</td></tr>
     <tr><td><span class="cmd">/contrato</span></td><td>Fechou? Gera o contrato em folha imprimível + Word travado (cliente só preenche onde você deixou) e o rascunho no Gmail.</td></tr>
   </table>
-  <div class="box aviso">⚠️ A regra de ouro do redesign: <b>nada é inventado</b>. Serviços, credenciais e fotos vêm do site real do cliente. O texto é reescrito com técnica — dizendo a mesma verdade.</div>
+  <div class="box aviso">⚠️ A regra de ouro do redesign: <b>nada é inventado</b>. Serviços, credenciais e fotos vêm do site real do cliente (no site do zero: do perfil do Google e das redes, com a fonte de cada fato anotada em <code>fontes.md</code>). O texto é reescrito com técnica — dizendo a mesma verdade.</div>
 
   <h2 id="publicacao">4. Publicação automática — configure UMA vez e nunca mais faça login</h2>
   <p>O segredo é o token do Netlify (ou a senha da HostGator) no arquivo (passo 2 acima). Com ele preenchido:</p>

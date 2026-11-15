@@ -1,6 +1,6 @@
 ---
 name: proposta-email
-description: Esta skill deve ser usada ao escrever e enviar a proposta comercial por e-mail para um lead prospectado — e-mail de apresentação da nova versão do site, com rapport e sem preço. Acione quando o usuário disser "enviar proposta", "e-mail para o cliente", "mandar o site para o cliente" ou rodar /proposta ou /followup.
+description: Esta skill deve ser usada ao escrever e enviar a proposta comercial para um lead prospectado — e-mail (ou mensagem de WhatsApp, para leads sem site e sem e-mail) de apresentação da nova versão do site ou do site criado do zero, com rapport e sem preço. Acione quando o usuário disser "enviar proposta", "e-mail para o cliente", "mandar o site para o cliente", "mensagem de WhatsApp para o lead" ou rodar /proposta ou /followup.
 ---
 
 # Proposta por e-mail
@@ -47,6 +47,26 @@ Revise o e-mail pronto contra CADA item; se falhar em qualquer um, reescreva ant
 - [ ] **Linha de origem e saída presente**, antes da assinatura, dizendo onde o contato foi encontrado e como pedir para não receber mais. Sem ela, o rascunho NÃO é criado. Não vale colocar em fonte menor, em cinza claro nem depois da assinatura como rodapé jurídico — é uma frase normal do e-mail.
 - [ ] **Lead conferido contra `nao-contatar.md`** (ver seção abaixo). Se o e-mail, o domínio ou o nome do negócio estiver lá, PARE: não escreva, não crie rascunho, e avise o usuário que esse lead pediu para não ser contatado.
 
+## Oferta "site do zero" (lead sem site próprio)
+
+Lead com `siteAntigo` vazio e motivo `[SITE DO ZERO]`. Os princípios acima valem igual; mudam o ângulo e, muitas vezes, o canal.
+
+**O ângulo.** Não há site para criticar. A observação do parágrafo 2 vira a oportunidade, dita sem ofensa e com fato verificável: "quem procura [especialidade] em [cidade] encontra seu perfil com [N] avaliações nota [X] — mas não encontra um site para conhecer seu trabalho ou agendar". O link é a capa de site novo (`proposta.html` gerada de `references/capa-site-novo-template.html`). Nunca diga que o Instagram "não basta" ou que o profissional "perde pacientes": isso é suposição. Diga o que existe e o que foi preparado.
+
+**O canal, nesta ordem:**
+
+1. **E-mail**, se o lead tiver e-mail público: mesmo fluxo, estrutura e checklist anti-spam deste arquivo, com o ângulo acima. A linha de origem diz de onde veio o e-mail (ex.: "achei seu e-mail na bio do seu Instagram").
+2. **WhatsApp**, se não houver e-mail. O Claude NÃO envia WhatsApp: ele prepara a mensagem e o usuário envia do próprio celular, um contato por vez.
+
+### Proposta por WhatsApp
+
+- **Texto curto**: 3 blocos de 1-2 linhas, no máximo ~600 caracteres. Quem sou (nome e o que faço) + elogio específico (nota e avaliações) → o que preparei, com o link da capa (`https://[dominio]/[pastaBase]/[slug]/proposta.html`, único link) → pergunta leve ("posso te contar como funciona?").
+- **Origem e saída** (obrigatória, uma linha, no fim): "Vi seu perfil no Google. Se não fizer sentido pra você, é só me avisar que não te chamo mais."
+- **Sem**: áudio, figurinha, emoji em excesso, CAIXA ALTA, preço, urgência, "promoção", lista de transmissão ou ferramenta de disparo.
+- **Entrega ao usuário**: salve o texto em `sites/[slug]/mensagem-whatsapp.txt` e entregue, por lead, o link pronto `https://wa.me/[WhatsApp do lead]?text=[mensagem URL-encoded]`. Ao clicar, o WhatsApp do usuário abre com a mensagem preenchida; ele revisa e envia.
+- **Volume**: poucos por dia, do número pessoal do usuário (no máximo ~10 contatos novos por dia). Número denunciado como spam é bloqueado pelo WhatsApp — o cuidado aqui vale tanto quanto a reputação do Gmail.
+- **Depois**: status `proposta`, `dataProposta` = data em que o usuário confirmar o envio, e `obs` += "Proposta via WhatsApp". Respostas por WhatsApp não chegam ao `/respostas` (que lê só o Gmail): o usuário conta o que aconteceu ou move o card no dashboard. Pedido de saída por WhatsApp entra no `nao-contatar.md` com o número.
+
 ## Envio
 
 - Modo **rascunho** (padrão): criar via conector do Gmail (`create_draft`) com destinatário, assunto e corpo prontos. Avisar o usuário para revisar antes de enviar.
@@ -62,12 +82,14 @@ Um pedido de saída que não é respeitado é pior que não ter oferecido a saí
 ```markdown
 # Não contatar
 
-Leads que pediram para não receber mais e-mails, ou que devem ser evitados.
+Leads que pediram para não receber mais e-mails ou mensagens, ou que devem ser evitados.
 Este arquivo é consultado antes de QUALQUER envio. Não remova linhas daqui.
 
-| E-mail | Negócio | Data do pedido | Como pediu |
+| E-mail ou WhatsApp | Negócio | Data do pedido | Como pediu |
 | --- | --- | --- | --- |
 ```
+
+A conferência vale para os dois canais: antes de preparar uma mensagem de WhatsApp, confira o número, o e-mail e o nome do negócio.
 
 **Quando escrever nele.** Sempre que houver qualquer sinal de que a pessoa não quer contato — não exija a palavra exata "sair". Contam como pedido de saída: "sair", "remover", "não tenho interesse", "não me mande mais", "descadastrar", "pare de me enviar", "unsubscribe", ou qualquer resposta hostil ao contato. Na dúvida entre "é um não para a oferta" e "é um não para o contato", trate como pedido de saída — o custo de errar para o lado cauteloso é um lead a menos; o custo de errar para o outro lado é uma denúncia de spam.
 
@@ -79,7 +101,7 @@ Este arquivo é consultado antes de QUALQUER envio. Não remova linhas daqui.
 
 ## Página-capa (o que o cliente vê ao clicar)
 
-O link do e-mail leva à página-capa gerada no `/publicar` (template em `references/capa-proposta-template.html`): nome do cliente no topo, antes/depois lado a lado e a assinatura do usuário. Ela existe para dar credibilidade ao clique — o cliente vê o próprio negócio, não um link estranho. Exigências: servida em `https://`, personalizada com dados reais, sem pedido de dado pessoal nenhum.
+O link do e-mail leva à página-capa gerada no `/publicar`: `references/capa-proposta-template.html` para redesign (nome do cliente no topo, antes/depois lado a lado e a assinatura do usuário) ou `references/capa-site-novo-template.html` para site do zero (nome, nota e avaliações do Google, a página nova e a assinatura). Ela existe para dar credibilidade ao clique — o cliente vê o próprio negócio, não um link estranho. Exigências: servida em `https://`, personalizada com dados reais, sem pedido de dado pessoal nenhum.
 
 ## Depois do envio
 

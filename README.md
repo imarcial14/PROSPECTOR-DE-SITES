@@ -1,6 +1,6 @@
-# 🎯 Prospector de Sites — v2.2.0 (fork com Netlify)
+# 🎯 Prospector de Sites — v2.3.0 (fork com Netlify)
 
-> Fork de [ArrecheNeto/PROSPECTOR-DE-SITES](https://github.com/ArrecheNeto/PROSPECTOR-DE-SITES), criado por Helio Arreche. Esta versão adiciona **publicação grátis no Netlify** e **referências visuais por nicho** no redesign. A HostGator continua disponível como opção.
+> Fork de [ArrecheNeto/PROSPECTOR-DE-SITES](https://github.com/ArrecheNeto/PROSPECTOR-DE-SITES), criado por Helio Arreche. Esta versão adiciona **publicação grátis no Netlify**, **referências visuais por nicho** no redesign e a oferta **site do zero** (para negócios bem avaliados que não têm site próprio). A HostGator continua disponível como opção.
 
 **Plugin para Claude (Cowork) que roda o ciclo completo de prospecção e venda de sites — com CRM local incluso:**
 
@@ -13,7 +13,7 @@ De graça, rodando no seu computador, sem mensalidade.
 | Comando | O que acontece |
 |---|---|
 | `/setup` | Configura tudo uma vez (pasta, assinatura, nichos) e entrega o manual + dashboard |
-| `/prospectar` | Varre o Google Maps: negócios nota ≥ 4.7 com site fraco E e-mail público → planilha no Google Sheets + CRM |
+| `/prospectar` | Varre o Google Maps: negócios nota ≥ 4.7 com site fraco E e-mail público (redesign) ou sem site próprio E WhatsApp público (site do zero) → planilha no Google Sheets + CRM |
 | `/redesenhar` | Recria as páginas com estética premium guiada por referências visuais por nicho (fotos/logo/conteúdo REAIS) + editor visual + comparador antes/depois |
 | `/editor` | Edita texto e imagem da página no navegador, sem código |
 | `/publicar` | Publica SOZINHO no Netlify (grátis) ou na HostGator (publicador automático) + página-capa da proposta + HTTPS validado |
@@ -44,7 +44,7 @@ Re-adicionar o link NÃO atualiza (fica em cache). Faça:
 ```
 /plugin marketplace update prospector-iran
 ```
-e reinicie o app — a versão certa é a **2.2.0** (confira em Gerenciar plugins). Se não subir: desinstale o plugin → remova o marketplace → feche o app → adicione e instale de novo.
+e reinicie o app — a versão certa é a **2.3.0** (confira em Gerenciar plugins). Se não subir: desinstale o plugin → remova o marketplace → feche o app → adicione e instale de novo.
 
 ## Requisitos
 

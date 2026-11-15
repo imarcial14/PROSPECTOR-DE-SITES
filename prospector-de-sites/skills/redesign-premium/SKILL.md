@@ -1,6 +1,6 @@
 ---
 name: redesign-premium
-description: Esta skill deve ser usada ao redesenhar o site de um cliente prospectado — criar uma versão nova, premium e de alta conversão da página existente, mantendo conteúdo, logo e paleta do cliente. Acione quando o usuário disser "redesenhar site", "melhorar página", "refazer o site do cliente" ou rodar /redesenhar ou /editor.
+description: Esta skill deve ser usada ao redesenhar o site de um cliente prospectado — criar uma versão nova, premium e de alta conversão da página existente, mantendo conteúdo, logo e paleta do cliente — ou ao criar do zero o site de quem não tem site próprio, a partir do perfil do Google e das redes. Acione quando o usuário disser "redesenhar site", "melhorar página", "refazer o site do cliente", "criar site para quem não tem" ou rodar /redesenhar ou /editor.
 ---
 
 # Redesign premium de páginas
@@ -17,6 +17,32 @@ Criar uma NOVA VERSÃO da página do cliente — não uma página nova. O client
 6. **Responsividade TOTAL (inegociável).** A página será vista no celular do cliente E dentro da moldura da página-capa (~1000-1500px). Ela deve ser perfeita em QUALQUER largura: 360, 375, 768, 1024, 1280 e 1440px — sem rolagem horizontal, sem texto vazando, sem imagem esticada, sem seção quebrada em nenhum desses pontos. Usar grid/flex fluidos, `clamp()` para tipografia e breakpoints testados um a um. Página que quebra em alguma largura NÃO é entregue.
 7. **Editor sempre.** Todo redesign gera junto o `sites/[slug]/[slug]-editor.html` (camada de edição de `references/editor-visual.md`) — nunca entregar página sem a versão editável.
 8. **Comparador sempre.** Todo lote de redesign termina com `comparar.html` na raiz da pasta conectada, gerado a partir de `references/comparador-template.html` (substituir `__CLIENTES__` pelo array JSON; mesclar com clientes já existentes). A entrega padrão de cada cliente são 3 arquivos: página + editor + aba no comparador.
+
+## Site do zero (lead sem site próprio)
+
+Lead com `siteAntigo` vazio e motivo `[SITE DO ZERO]`. Não há site para redesenhar: a página é a primeira presença própria do cliente, montada com o que ele JÁ mostra em público. As regras invioláveis continuam valendo, com estas adaptações:
+
+### Coleta para site do zero (substitui a extração do site antigo)
+
+Pelo Claude in Chrome, nesta ordem:
+
+1. **Perfil do Google Maps**: nome exato, categoria, descrição "Do proprietário", serviços listados, endereço, horários, telefone/WhatsApp, link de agendamento (se houver), nota e nº de avaliações.
+2. **Avaliações do Google**: leia as mais relevantes e anote 3 a 6 trechos curtos e reais (com o primeiro nome do autor e o mês/ano). São a matéria-prima do texto: mostram o que os pacientes valorizam — use esses temas no copy, sempre sem inventar.
+3. **Fotos do perfil do Maps**: prefira as enviadas pelo proprietário (profissional, consultório, fachada). Colete as URLs `googleusercontent.com` pelo navegador e peça tamanho grande trocando o sufixo de dimensão (ex.: `=w1200`). Abra cada URL numa aba para confirmar que carrega fora do Maps. Fotos de clientes nas avaliações NÃO entram.
+4. **Instagram** (se o perfil do Google ou a bio levarem a ele): bio, especialidades, registro profissional (CRN, CRM, CRO…), e-mail se houver. NÃO use URLs de imagem do Instagram (expiram em poucos dias e quebram a página); se a melhor foto do profissional só existe lá, anote em `fontes.md` como "foto a pedir ao cliente" e use composição tipográfica.
+5. **Registro profissional**: se aparecer em Doctoralia, site do conselho ou na bio, anote. Credencial só entra na página se a fonte estiver anotada.
+
+Salve `sites/[slug]/fontes.md`: uma linha por fato usado na página (serviço, credencial, horário, citação, foto) com a fonte (`Maps`, `Avaliação de Ana, mar/2026`, `Instagram bio`, `Doctoralia`). Fato sem fonte não entra na página.
+
+### O que muda na página
+
+- **Logo**: quase nunca existe. Use composição tipográfica com o nome do profissional (regra já prevista) — nunca desenhe um logo. Se a foto de perfil do Instagram for um logo, anote em `fontes.md` como "logo a pedir ao cliente".
+- **Paleta**: sem site, a paleta vem da identidade que existe (cores dominantes do Instagram ou da fachada nas fotos). Se não houver identidade clara, escolha uma paleta sóbria adequada ao nicho e registre a escolha e o motivo em `referencias.md`.
+- **Prova social é a espinha da página**: a nota do Google é o maior ativo desse cliente. Destaque "5,0 ★ · 147 avaliações no Google" no hero ou logo abaixo, e use as citações reais coletadas.
+- **Texto**: não há site para reescrever, então o copy nasce da descrição do perfil, da bio e dos temas das avaliações. Mesmo padrão de copywriting desta skill; nenhum serviço, número ou promessa que não esteja no `fontes.md`.
+- **Seções**: só as que as fontes sustentam. Serviços sem descrição no perfil viram uma lista simples, sem parágrafo inventado. Sem FAQ de dúvidas inventadas.
+- **Fotos**: com poucas fotos boas, prefira uma página mais tipográfica e elegante a esticar foto ruim. Nunca use banco de imagens fingindo ser o consultório do cliente.
+- **Rodapé**: inclua "Informações reunidas do perfil público no Google" de forma discreta, porque é uma prévia não encomendada. Ao fechar o contrato, essa linha sai.
 
 ## Referências visuais (etapa obrigatória antes de escrever o HTML)
 
@@ -108,8 +134,8 @@ A página pronta deve parecer feita por um estúdio de design — teste honesto:
 - [ ] Número do WhatsApp no formato wa.me correto (55 + DDD + número)
 - [ ] Responsivo verificado em 360, 375, 768, 1024, 1280 e 1440px — zero rolagem horizontal e zero quebra em TODAS
 - [ ] Título e meta description preenchidos com nome + especialidade + cidade
-- [ ] Comparação com o original: todo conteúdo importante do site antigo está presente
-- [ ] Logo e fotos ORIGINAIS do cliente presentes na página nova
+- [ ] Comparação com o original: todo conteúdo importante do site antigo está presente (site do zero: todo fato da página consta no `fontes.md`)
+- [ ] Logo e fotos ORIGINAIS do cliente presentes na página nova (site do zero: fotos do perfil do Maps testadas fora do Maps; nenhuma URL do Instagram)
 - [ ] Estilo-base do Refero aplicado sem copiar paleta, textos, imagens ou marca de terceiros, e `sites/[slug]/referencias.md` salvo
 - [ ] No máximo 2 famílias de fonte, ambas do Google Fonts
 - [ ] Ícones em SVG inline de uma única família, sem script ou CDN, com o aviso de licença num comentário no `<head>`
