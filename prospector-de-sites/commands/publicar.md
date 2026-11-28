@@ -32,4 +32,4 @@ Publique as páginas no provedor configurado em `prospector-config.json` → `pu
 
 1. Liste, por cliente, a URL da página nova e a URL da capa (`.../proposta.html`), ambas testadas em https.
 2. **No Netlify**, informe também quantos deploys do mês já foram usados (está no `publicador-log.txt`).
-3. Sugira o próximo passo: `/proposta` para enviar os e-mails.
+3. Sugira os próximos passos: `/video` para gerar o vídeo de prévia (antes e depois) dos leads que vão receber a proposta por WhatsApp, e `/proposta` para enviar os e-mails e as mensagens.

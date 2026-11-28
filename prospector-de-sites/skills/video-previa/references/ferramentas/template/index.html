@@ -1,0 +1,265 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-resolution="portrait"
+  data-composition-variables='[
+    {"id":"modoAntes","type":"string","label":"Antes: site ou perfil","default":"site"},
+    {"id":"tituloAntes","type":"string","label":"Título do antes","default":"É assim que o paciente vê o seu site no celular."},
+    {"id":"aviso1","type":"string","label":"Aviso 1","default":"Letra pequena demais"},
+    {"id":"aviso2","type":"string","label":"Aviso 2","default":"Nenhum botão para agendar"},
+    {"id":"aviso3","type":"string","label":"Aviso 3","default":"Última atualização: 2016"},
+    {"id":"negocio","type":"string","label":"Nome do negócio","default":"Clínica Exemplo"},
+    {"id":"notaGoogle","type":"string","label":"Nota no Google","default":"4,9"},
+    {"id":"avaliacoes","type":"string","label":"Avaliações no Google","default":"120 avaliações"},
+    {"id":"textoPonte","type":"string","label":"Transição","default":"E se fosse assim?"},
+    {"id":"tituloDepois","type":"string","label":"Título do depois","default":"O mesmo site, pensado para o celular."},
+    {"id":"destaque1","type":"string","label":"Destaque 1 (no botão de contato)","default":"Agenda pelo WhatsApp em 1 toque"},
+    {"id":"destaque2","type":"string","label":"Destaque 2","default":"Serviços fáceis de achar"},
+    {"id":"destaque3","type":"string","label":"Destaque 3","default":"Horários sempre à vista"},
+    {"id":"tituloDesktop","type":"string","label":"Título do computador","default":"E no computador também."},
+    {"id":"fechamento","type":"string","label":"Frase final","default":"Fiz uma prévia do novo site da sua clínica."},
+    {"id":"convite","type":"string","label":"Convite","default":"Quer ver funcionando? É só responder esta mensagem."},
+    {"id":"assinatura","type":"string","label":"Assinatura","default":"Seu nome · Sites para clínicas e consultórios"},
+    {"id":"corMarca","type":"color","label":"Cor principal","default":"#2f5d50"},
+    {"id":"corDestaque","type":"color","label":"Cor de destaque","default":"#c8663f"},
+    {"id":"temCta","type":"string","label":"Tem botão de contato medido","default":"sim"},
+    {"id":"temZap","type":"string","label":"Mostrar botão flutuante de WhatsApp","default":"sim"},
+    {"id":"ctaLeft","type":"number","label":"Botão: x na tela","default":32},
+    {"id":"ctaTop","type":"number","label":"Botão: y na tela","default":557},
+    {"id":"ctaWidth","type":"number","label":"Botão: largura","default":358},
+    {"id":"ctaHeight","type":"number","label":"Botão: altura","default":75},
+    {"id":"rolagem1","type":"number","label":"Rolagem 1 (px)","default":1240},
+    {"id":"rolagem2","type":"number","label":"Rolagem 2 (px)","default":1500},
+    {"id":"rolagem3","type":"number","label":"Rolagem 3 (px)","default":3500},
+    {"id":"rolagemFinal","type":"number","label":"Rolagem final (px)","default":3587},
+    {"id":"rolagemDesktop","type":"number","label":"Rolagem do computador (px)","default":310}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "EB Garamond"; src: url("assets/fonts/EBGaramond-400.woff2") format("woff2"); font-weight: 400; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f6f1e8; }
+      #root { --marca: #2f5d50; --destaque: #c8663f; position: relative; width: 100%; height: 100%; font-family: Inter, sans-serif; }
+      .cena { position: absolute; inset: 0; overflow: hidden; }
+      .chip { position: absolute; left: 120px; top: 300px; padding: 10px 22px; border-radius: 999px; color: #fff; font-weight: 700; font-size: 28px; letter-spacing: 0.12em; }
+      .titulo { position: absolute; left: 120px; top: 372px; width: 760px; font-family: "EB Garamond", serif; font-weight: 400; font-size: 70px; line-height: 1.04; letter-spacing: -0.015em; }
+      .celular { position: absolute; left: 240px; top: 640px; width: 600px; height: 1200px; border-radius: 76px; background: #15171a; padding: 20px; box-shadow: 0 40px 80px rgba(29, 36, 48, 0.24); }
+      .tela { position: relative; width: 560px; height: 1160px; border-radius: 58px; overflow: hidden; }
+      .notch { position: absolute; left: 50%; top: 16px; width: 150px; height: 40px; margin-left: -75px; border-radius: 20px; background: #15171a; }
+      .print { position: absolute; left: 0; top: 0; width: 560px; }
+
+      /* antes */
+      #antes { background: #e9ebee; }
+      #antes-chip { background: #b3412e; }
+      #antes-titulo { color: #1d2430; }
+      #antes-tela { background: #dfe3e8; }
+      #antes-perfil { position: absolute; left: 28px; right: 28px; top: 120px; padding: 36px 32px; border-radius: 28px; background: #fff; box-shadow: 0 10px 30px rgba(20, 30, 45, 0.08); }
+      #antes-perfil-nome { font-size: 38px; font-weight: 700; color: #1d2430; line-height: 1.15; }
+      #antes-perfil-nota { margin-top: 14px; font-size: 32px; color: #1d2430; }
+      #antes-perfil-nota b { color: #9a6b00; }
+      .perfil-linha { display: flex; justify-content: space-between; padding: 22px 0; border-top: 1px solid #e6e8ec; font-size: 30px; color: #4a5361; }
+      .perfil-linha:first-of-type { margin-top: 26px; }
+      .perfil-linha span:last-child { font-weight: 600; color: #1d2430; }
+      #antes-perfil-site span:last-child { color: #b3412e; }
+      .aviso { position: absolute; left: 150px; display: flex; align-items: center; gap: 16px; padding: 20px 30px 20px 22px; border-radius: 22px; background: #fff; color: #1d2430; font-size: 32px; font-weight: 600; box-shadow: 0 18px 40px rgba(20, 30, 45, 0.18); }
+      .aviso i { width: 44px; height: 44px; border-radius: 50%; background: #b3412e; color: #fff; font-style: normal; font-weight: 700; font-size: 28px; display: grid; place-items: center; }
+      #antes-aviso-1 { top: 790px; }
+      #antes-aviso-2 { top: 920px; }
+      #antes-aviso-3 { top: 1050px; }
+
+      /* ponte */
+      #ponte-fundo { position: absolute; inset: 0; background: var(--marca); }
+      #ponte-texto { position: absolute; left: 120px; right: 120px; top: 820px; text-align: center; font-family: "EB Garamond", serif; font-weight: 400; font-size: 104px; line-height: 1.02; letter-spacing: -0.02em; color: #f6f1e8; }
+      #ponte-traco { position: absolute; left: 340px; top: 1080px; width: 400px; height: 8px; border-radius: 4px; background: var(--destaque); }
+
+      /* depois */
+      #depois { background: #f6f1e8; }
+      #depois-chip { background: var(--marca); }
+      #depois-titulo { color: #1d2b26; }
+      #depois-tela { background: #ffffff; }
+      #depois-zap { position: absolute; right: 26px; bottom: 34px; width: 92px; height: 92px; border-radius: 50%; background: #25a65b; display: grid; place-items: center; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22); }
+      #depois-zap svg { width: 46px; height: 46px; }
+      #depois-anel { position: absolute; border-radius: 999px; border: 6px solid var(--destaque); }
+      .nota { position: absolute; left: 120px; top: 1110px; display: flex; align-items: center; gap: 16px; padding: 20px 30px 20px 22px; border-radius: 22px; background: #1d2b26; color: #fff; font-size: 32px; font-weight: 600; box-shadow: 0 18px 40px rgba(29, 43, 38, 0.25); }
+      .nota i { width: 44px; height: 44px; border-radius: 50%; background: #5fbf8a; color: #10261d; font-style: normal; font-weight: 700; font-size: 26px; display: grid; place-items: center; }
+      #depois-nota-3 { top: 544px; }
+
+      /* computador */
+      #desktop { background: #f6f1e8; }
+      #desktop-titulo { top: 330px; color: #1d2b26; }
+      #desktop-janela { position: absolute; left: 60px; top: 520px; width: 960px; height: 880px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 40px 80px rgba(29, 43, 38, 0.22); }
+      #desktop-barra { position: absolute; left: 0; top: 0; right: 0; height: 56px; background: #ece6da; display: flex; align-items: center; gap: 10px; padding: 0 22px; z-index: 2; }
+      #desktop-barra b { width: 14px; height: 14px; border-radius: 50%; background: #d2c8b6; }
+      #desktop-url { margin-left: 18px; flex: 1; height: 32px; border-radius: 16px; background: #fff; color: #5d6b65; font-size: 28px; line-height: 32px; padding: 0 16px; }
+      #desktop-vista { position: absolute; left: 0; top: 56px; width: 960px; height: 824px; overflow: hidden; }
+      #desktop-print { position: absolute; left: 0; top: 0; width: 960px; }
+
+      /* final */
+      #final { background: var(--marca); }
+      #final-frase { position: absolute; left: 120px; top: 520px; width: 760px; font-family: "EB Garamond", serif; font-weight: 400; font-size: 84px; line-height: 1.04; letter-spacing: -0.02em; color: #f6f1e8; }
+      #final-traco { position: absolute; left: 120px; top: 820px; width: 160px; height: 8px; border-radius: 4px; background: var(--destaque); }
+      #final-convite { position: absolute; left: 120px; top: 880px; width: 640px; font-size: 40px; line-height: 1.3; color: rgba(246, 241, 232, 0.82); }
+      #final-assinatura { position: absolute; left: 120px; top: 1110px; width: 760px; font-size: 30px; font-weight: 600; color: #f6f1e8; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1080" data-height="1920">
+      <!-- 1. ANTES: o site atual no celular (ou, no site do zero, o perfil sem site) -->
+      <div id="antes" class="cena clip" data-start="0" data-duration="4.6" data-track-index="1">
+        <div id="antes-chip" class="chip">ANTES</div>
+        <h1 id="antes-titulo" class="titulo" data-var-text="tituloAntes">É assim que o paciente vê o seu site no celular.</h1>
+        <div id="antes-celular" class="celular">
+          <div id="antes-tela" class="tela">
+            <img id="antes-print" class="print" src="assets/img/antes.png" alt="Site atual no celular" />
+            <div id="antes-perfil">
+              <div id="antes-perfil-nome" data-var-text="negocio">Clínica Exemplo</div>
+              <div id="antes-perfil-nota"><b>★</b> <span id="antes-nota" data-var-text="notaGoogle">4,9</span> · <span id="antes-avaliacoes" data-var-text="avaliacoes">120 avaliações</span></div>
+              <div class="perfil-linha"><span>Endereço</span><span>✓</span></div>
+              <div class="perfil-linha"><span>Telefone</span><span>✓</span></div>
+              <div id="antes-perfil-site" class="perfil-linha"><span>Site</span><span>não tem</span></div>
+            </div>
+            <div class="notch"></div>
+          </div>
+        </div>
+        <div id="antes-aviso-1" class="aviso"><i>!</i><span id="antes-aviso-1-texto" data-var-text="aviso1">Letra pequena demais</span></div>
+        <div id="antes-aviso-2" class="aviso"><i>!</i><span id="antes-aviso-2-texto" data-var-text="aviso2">Nenhum botão para agendar</span></div>
+        <div id="antes-aviso-3" class="aviso"><i>!</i><span id="antes-aviso-3-texto" data-var-text="aviso3">Última atualização: 2016</span></div>
+      </div>
+
+      <!-- 2. PONTE -->
+      <div id="ponte" class="cena clip" data-start="4.6" data-duration="1.7" data-track-index="1">
+        <div id="ponte-fundo">
+          <h1 id="ponte-texto" data-var-text="textoPonte">E se fosse assim?</h1>
+          <div id="ponte-traco"></div>
+        </div>
+      </div>
+
+      <!-- 3. DEPOIS: a página nova rolando no celular -->
+      <div id="depois" class="cena clip" data-start="6.3" data-duration="7.3" data-track-index="1" data-layout-allow-overlap>
+        <div id="depois-chip" class="chip">DEPOIS</div>
+        <h1 id="depois-titulo" class="titulo" data-var-text="tituloDepois">O mesmo site, pensado para o celular.</h1>
+        <div id="depois-celular" class="celular">
+          <div id="depois-tela" class="tela">
+            <img id="depois-print" class="print" data-layout-allow-overflow src="assets/img/depois.png" alt="Página nova no celular" />
+            <div id="depois-anel"></div>
+            <div class="notch"></div>
+            <div id="depois-zap"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1-1.4-1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></div>
+          </div>
+        </div>
+        <div id="depois-nota-1" class="nota"><i>✓</i><span id="depois-nota-1-texto" data-var-text="destaque1">Agenda pelo WhatsApp em 1 toque</span></div>
+        <div id="depois-nota-2" class="nota"><i>✓</i><span id="depois-nota-2-texto" data-var-text="destaque2">Serviços fáceis de achar</span></div>
+        <div id="depois-nota-3" class="nota"><i>✓</i><span id="depois-nota-3-texto" data-var-text="destaque3">Horários sempre à vista</span></div>
+      </div>
+
+      <!-- 4. COMPUTADOR -->
+      <div id="desktop" class="cena clip" data-start="13.6" data-duration="2.4" data-track-index="1">
+        <h1 id="desktop-titulo" class="titulo" data-var-text="tituloDesktop">E no computador também.</h1>
+        <div id="desktop-janela">
+          <div id="desktop-barra"><b></b><b></b><b></b><div id="desktop-url">prévia do novo site</div></div>
+          <div id="desktop-vista"><img id="desktop-print" src="assets/img/desktop.png" alt="Página nova no computador" /></div>
+        </div>
+      </div>
+
+      <!-- 5. FECHAMENTO -->
+      <div id="final" class="cena clip" data-start="16" data-duration="4" data-track-index="1">
+        <h1 id="final-frase" data-var-text="fechamento">Fiz uma prévia do novo site da sua clínica.</h1>
+        <div id="final-traco"></div>
+        <p id="final-convite" data-var-text="convite">Quer ver funcionando? É só responder esta mensagem.</p>
+        <p id="final-assinatura" data-var-text="assinatura">Seu nome · Sites para clínicas e consultórios</p>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const v = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+        const $ = (id) => document.getElementById(id);
+        const num = (x, padrao) => (Number.isFinite(Number(x)) ? Number(x) : padrao);
+
+        // Textos (os data-var-text acima já trazem os padrões; aqui entram os valores do cliente)
+        const textos = {
+          "antes-titulo": "tituloAntes", "antes-aviso-1-texto": "aviso1", "antes-aviso-2-texto": "aviso2", "antes-aviso-3-texto": "aviso3",
+          "antes-perfil-nome": "negocio", "antes-nota": "notaGoogle", "antes-avaliacoes": "avaliacoes",
+          "ponte-texto": "textoPonte", "depois-titulo": "tituloDepois",
+          "depois-nota-1-texto": "destaque1", "depois-nota-2-texto": "destaque2", "depois-nota-3-texto": "destaque3",
+          "desktop-titulo": "tituloDesktop", "final-frase": "fechamento", "final-convite": "convite", "final-assinatura": "assinatura",
+        };
+        Object.keys(textos).forEach((id) => { if (v[textos[id]]) $(id).textContent = v[textos[id]]; });
+
+        // Cores
+        const root = $("root");
+        if (v.corMarca) root.style.setProperty("--marca", v.corMarca);
+        if (v.corDestaque) root.style.setProperty("--destaque", v.corDestaque);
+
+        // Antes: site atual ou perfil sem site
+        const modoPerfil = v.modoAntes === "perfil";
+        $("antes-print").style.opacity = modoPerfil ? "0" : "1";
+        $("antes-perfil").style.opacity = modoPerfil ? "1" : "0";
+        if (modoPerfil) {
+          $("antes-tela").style.background = "#f1f3f6";
+          // no perfil, os avisos descem para não cobrir a nota e as avaliações
+          ["antes-aviso-1", "antes-aviso-2", "antes-aviso-3"].forEach((id, i) => { $(id).style.top = 1290 + i * 130 + "px"; });
+        }
+
+        // Depois: posição do botão de contato medida na página nova
+        const temCta = v.temCta !== "nao";
+        const anel = $("depois-anel");
+        anel.style.left = num(v.ctaLeft, 32) - 10 + "px";
+        anel.style.top = num(v.ctaTop, 557) - 10 + "px";
+        anel.style.width = num(v.ctaWidth, 358) + 20 + "px";
+        anel.style.height = num(v.ctaHeight, 75) + 20 + "px";
+        // a nota 1 fica logo acima do botão, dentro da área segura
+        const nota1Top = Math.min(1180, Math.max(560, 660 + num(v.ctaTop, 557) - 112));
+        $("depois-nota-1").style.top = nota1Top + "px";
+        $("depois-zap").style.opacity = v.temZap === "nao" ? "0" : "1";
+
+        const r1 = -num(v.rolagem1, 1240), r2 = -num(v.rolagem2, 1500), r3 = -num(v.rolagem3, 3500), rF = -num(v.rolagemFinal, 3587);
+        const rD = -num(v.rolagemDesktop, 310);
+        const depois = 6.3, desk = 13.6, fim = 16;
+        const ir = { immediateRender: false };
+
+        const tl = gsap.timeline({ paused: true });
+        // 1. antes
+        tl.fromTo("#antes-celular", { y: 24 }, { y: 0, duration: 4.5, ease: "power1.out" }, 0);
+        tl.fromTo("#antes-print", { scale: 1, transformOrigin: "50% 0%" }, { scale: 1.08, duration: 4.5, ease: "sine.inOut" }, 0);
+        ["#antes-aviso-1", "#antes-aviso-2", "#antes-aviso-3"].forEach((sel, i) => {
+          tl.fromTo(sel, { opacity: 0, x: -40, scale: 0.92 }, { opacity: 1, x: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 1.0 + i * 0.75);
+        });
+        // 2. ponte
+        tl.fromTo("#ponte-fundo", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out" }, 4.6);
+        tl.fromTo("#ponte-texto", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 4.75);
+        tl.fromTo("#ponte-traco", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.45, ease: "power2.inOut" }, 5.05);
+        // 3. depois
+        tl.fromTo("#depois-celular", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, depois);
+        tl.fromTo("#depois-zap", { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, depois + 0.45);
+        tl.fromTo("#depois-zap", { scale: 1 }, { immediateRender: false, scale: 1.14, duration: 0.22, ease: "power2.out", yoyo: true, repeat: 1 }, depois + 1.0);
+        tl.fromTo("#depois-anel", { opacity: 0, scale: 1.12 }, { opacity: temCta ? 1 : 0, scale: 1, duration: 0.35, ease: "power2.out" }, depois + 0.6);
+        tl.fromTo("#depois-anel", { opacity: temCta ? 1 : 0 }, { immediateRender: false, opacity: 0, duration: 0.25 }, depois + 2.25);
+        tl.fromTo("#depois-nota-1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, depois + 0.6);
+        tl.fromTo("#depois-nota-1", { opacity: 1 }, { immediateRender: false, opacity: 0, duration: 0.25 }, depois + 2.45);
+        tl.fromTo("#depois-print", { y: 0 }, { y: r1, duration: 1.2, ease: "power2.inOut" }, depois + 2.5);
+        tl.fromTo("#depois-nota-2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, depois + 3.1);
+        tl.fromTo("#depois-print", { y: r1 }, { immediateRender: false, y: r2, duration: 1.0, ease: "sine.inOut" }, depois + 3.7);
+        tl.fromTo("#depois-nota-2", { opacity: 1 }, { immediateRender: false, opacity: 0, duration: 0.25 }, depois + 4.75);
+        tl.fromTo("#depois-print", { y: r2 }, { immediateRender: false, y: r3, duration: 1.1, ease: "power2.inOut" }, depois + 4.8);
+        tl.fromTo("#depois-nota-3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, depois + 5.6);
+        tl.fromTo("#depois-print", { y: r3 }, { immediateRender: false, y: rF, duration: 1.3, ease: "sine.out" }, depois + 5.9);
+        // 4. computador
+        tl.fromTo("#desktop-titulo", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, desk);
+        tl.fromTo("#desktop-janela", { opacity: 0, y: 60, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, desk + 0.05);
+        tl.fromTo("#desktop-print", { y: 0 }, { y: rD, duration: 1.7, ease: "power1.inOut" }, desk + 0.55);
+        // 5. fechamento
+        tl.fromTo("#final-frase", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, fim + 0.1);
+        tl.fromTo("#final-traco", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.45, ease: "power2.inOut" }, fim + 0.5);
+        tl.fromTo("#final-convite", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, fim + 0.8);
+        tl.fromTo("#final-assinatura", { opacity: 0 }, { opacity: 1, duration: 0.4 }, fim + 1.0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>
