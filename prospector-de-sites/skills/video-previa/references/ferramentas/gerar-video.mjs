@@ -124,6 +124,7 @@ async function preparar(pastaCliente) {
 
   fs.rmSync(projeto, { recursive: true, force: true });
   fs.cpSync(TEMPLATE, projeto, { recursive: true });
+  fs.mkdirSync(img, { recursive: true });
 
   const { default: puppeteer } = await import("puppeteer-core");
   const browser = await puppeteer.launch({
