@@ -1,0 +1,10 @@
+{
+  "name": "prospector-ferramentas-video",
+  "private": true,
+  "type": "module",
+  "description": "Vídeo de prévia antes/depois do Prospector de Sites (HyperFrames)",
+  "dependencies": {
+    "hyperframes": "0.9.104",
+    "puppeteer-core": "25.19.0"
+  }
+}
