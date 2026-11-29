@@ -104,7 +104,7 @@ O texto do site novo NUNCA é o texto do site velho colado. Reescreva tudo com t
 - **Headline do hero = benefício, não rótulo.** "Nutrição esportiva em SP" é rótulo; "Seu treino merece resultados que aparecem" é headline (com o rótulo virando kicker/subtítulo pra SEO).
 - **Estrutura PAS suave** ao longo da página: toque na dor real do público, mostre o caminho, apresente o serviço como solução — no tom do nicho, sem agressividade de lançamento.
 - **Escaneabilidade**: ninguém lê parágrafo de 8 linhas. Quebre em blocos de 2-3 linhas, bullets com verbo, subtítulos que contam a história sozinhos (quem só lê os títulos entende a página).
-- **1 CTA por dobra**, sempre orientado à ação e ao benefício ("Quero minha avaliação" > "Clique aqui"), todos pro WhatsApp com mensagem pré-preenchida contextual.
+- **1 CTA por dobra**, sempre orientado à ação e ao benefício ("Quero minha avaliação" > "Clique aqui"), todos pro WhatsApp com mensagem pré-preenchida contextual. **Toda mensagem pré-preenchida começa com "Olá! Vim pelo site"** — é o que permite à clínica contar quantos pacientes chegam pela página, e é o plano de prova citado na proposta.
 - **Prova social costurada**, não empilhada: nota do Google perto do CTA, citação real perto da seção a que se refere.
 - **Microcopy**: legendas sob botões ("resposta em poucos minutos"), rótulos humanos em formulários e seções.
 - Proibido: clichês vazios ("qualidade e compromisso", "excelência no atendimento") sem fato que os sustente; superlativos inventados; promessas de resultado que o cliente não faz.
@@ -132,6 +132,7 @@ A página pronta deve parecer feita por um estúdio de design — teste honesto:
 - [ ] Zero texto placeholder / lorem ipsum
 - [ ] Todos os links e CTAs apontam para contato REAL do cliente
 - [ ] Número do WhatsApp no formato wa.me correto (55 + DDD + número)
+- [ ] Toda mensagem pré-preenchida do WhatsApp começa com "Olá! Vim pelo site"
 - [ ] Responsivo verificado em 360, 375, 768, 1024, 1280 e 1440px — zero rolagem horizontal e zero quebra em TODAS
 - [ ] Título e meta description preenchidos com nome + especialidade + cidade
 - [ ] Comparação com o original: todo conteúdo importante do site antigo está presente (site do zero: todo fato da página consta no `fontes.md`)

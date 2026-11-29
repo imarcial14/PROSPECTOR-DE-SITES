@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS leads(
   email TEXT, telefone TEXT, whatsapp TEXT, siteAntigo TEXT, motivo TEXT,
   status TEXT DEFAULT 'novo', urlNova TEXT, dataProposta TEXT, valor REAL, obs TEXT,
   contratoStatus TEXT DEFAULT 'pendente', contratoEm TEXT, manutencao REAL, pago INTEGER DEFAULT 0,
-  docCliente TEXT, endCliente TEXT,
+  docCliente TEXT, endCliente TEXT, pontuacao INTEGER, faixa TEXT, evidencia TEXT,
   atualizado TEXT DEFAULT (datetime('now','localtime')));
 ```
 
@@ -43,7 +43,9 @@ c.execute("INSERT INTO leads (slug,nome,status,...) VALUES (?,?,?,...) ON CONFLI
 c.commit()
 EOF
 ```
-   - `/prospectar` → insere leads (`novo`) e descartados (`descartado`, motivo em `obs`). NUNCA sobrescreva um lead cujo status já avançou.
+   - `/prospectar` → insere leads (`novo`, com `pontuacao` 0-100, `faixa` A/B/C e `evidencia`; o `motivo` é o problema principal) e descartados/estacionados (`descartado`, motivo em `obs`). NUNCA sobrescreva um lead cujo status já avançou.
+   - Banco antigo sem essas colunas: rode `ALTER TABLE leads ADD COLUMN pontuacao INTEGER` (e `faixa TEXT`, `evidencia TEXT`) antes do upsert; o servidor do painel também acrescenta sozinho ao iniciar.
+   - `/auditar` → só `obs` (+ `motivo`/`evidencia` se a auditoria achou um problema principal mais forte).
    - `/redesenhar` → `status='redesenhado'` · `/publicar` → `status='publicado'`, `urlNova` · `/proposta` → `status='proposta'`, `dataProposta`.
    - Usuário conta que respondeu/fechou → `status='respondeu'|'fechado'`, `valor` (+ `manutencao` se houver mensalidade).
    - `/contrato` → `contratoStatus='enviado'` + `contratoEm`. Cliente assinou → `contratoStatus='assinado'`. Pagamento recebido → `pago=1`.

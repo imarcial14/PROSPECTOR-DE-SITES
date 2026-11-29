@@ -31,7 +31,7 @@
 <body>
 <div class="wrap">
   <h1>📘 Manual — Prospector de Sites</h1>
-  <div class="versao">Versão 2.4.0</div>
+  <div class="versao">Versão 2.5.0</div>
   <p>Este plugin acha clientes com sites ruins — ou sem site nenhum — no Google Maps, refaz (ou cria) as páginas com padrão profissional, publica na sua hospedagem e envia a proposta — e você administra tudo num painel (CRM) que roda no seu computador, de graça.</p>
 
   <div class="toc">
@@ -58,6 +58,7 @@
     </li>
     <li><b>Uma pasta conectada no Cowork</b> (ex.: "Clientes") — tudo fica salvo nela.</li>
     <li><b>Para os vídeos de prévia (opcional): Node.js</b> (nodejs.org, versão LTS). O resto o Claude instala na primeira vez.</li>
+    <li><b>Opcional: chave da API do Google Places.</b> Deixa a prospecção mais rápida e dentro das regras do Google, que não permitem robôs raspando o Maps. Sem ela, o Claude abre os perfis um a um, como uma pessoa.</li>
   </ul>
 
   <h2 id="setup">2. Configuração (uma vez só)</h2>
@@ -73,15 +74,16 @@
   </ol>
   <div class="box dica">💡 Preencha também seus dados de contratante na aba <b>Configurações</b> do dashboard — todo contrato já sai com eles.</div>
 
-  <h2 id="ciclo">3. O ciclo completo (7 passos + 3 automáticos)</h2>
+  <h2 id="ciclo">3. O ciclo completo (8 passos + 3 automáticos)</h2>
   <table>
     <tr><th>Comando</th><th>O que faz</th></tr>
-    <tr><td><span class="cmd">/prospectar</span></td><td>Varre o Google Maps: negócios nota ≥ 4.7 e 40+ avaliações com site fraco E e-mail público (redesign) ou sem site próprio E WhatsApp público (site do zero). Gera planilha no Google Sheets + alimenta o dashboard.</td></tr>
+    <tr><td><span class="cmd">/prospectar</span></td><td>Varre o Google Maps: negócios nota ≥ 4.7 e 40+ avaliações com site fraco E e-mail público (redesign) ou sem site próprio E WhatsApp público (site do zero). Cada lead ganha uma <b>pontuação</b> (0-100: quanto paciente ele perde), uma <b>faixa A/B/C</b> (se tem fôlego para pagar) e o <b>problema principal</b>, escrito como o dono diria, com a evidência para conferir. Quem tem avaliações reclamando do atendimento fica de fora. Gera planilha no Google Sheets (faixa A primeiro) + alimenta o dashboard.</td></tr>
+    <tr><td><span class="cmd">/auditar</span></td><td>Checagem rápida do site atual dos leads de redesign, do jeito que o Google e um celular veem: 3 a 5 problemas, cada um com prova, e quais a sua prévia já resolve. Fica em <code>sites/[cliente]/auditoria.md</code>. Não vai anexada no primeiro e-mail: serve de prova nova no follow-up ou de resposta quando o cliente perguntar "o que mais está errado?".</td></tr>
     <tr><td><span class="cmd">/redesenhar</span></td><td>Recria as páginas dos melhores leads (5+ por lote) mantendo conteúdo, fotos e logo REAIS — ou cria do zero, com o que o cliente já mostra no perfil do Google e no Instagram. Entrega: página + editor visual + comparador antes/depois.</td></tr>
     <tr><td><span class="cmd">/editor</span></td><td>Quer mexer em texto ou foto? Abre a versão editável no navegador — clica, edita, exporta.</td></tr>
     <tr><td><span class="cmd">/publicar</span></td><td>Sobe página + capa de apresentação no Netlify ou na HostGator e valida o HTTPS (cadeado).</td></tr>
     <tr><td><span class="cmd">/video</span></td><td>Gera um vídeo vertical de 20 segundos para cada lead: o site atual no celular com 3 avisos, a página nova rolando com 3 destaques, a versão de computador e o convite para responder. Fica em <code>sites/[cliente]/video/previa-[cliente].mp4</code>. Mande no WhatsApp antes da mensagem — nunca anexado em e-mail.</td></tr>
-    <tr><td><span class="cmd">/proposta</span></td><td>Escreve o e-mail (elogio real + defeito objetivo + link da capa), passa na checklist anti-spam e deixa o rascunho no Gmail. Lead sem site e sem e-mail recebe uma mensagem de WhatsApp pronta: você clica no link e envia do seu celular.</td></tr>
+    <tr><td><span class="cmd">/proposta</span></td><td>Escreve o e-mail sobre <b>uma coisa só</b> (o problema principal, nas palavras do próprio cliente) + elogio real + link da capa + como vocês dois vão saber que funcionou (as mensagens "Vim pelo site" no WhatsApp). Passa na checklist anti-spam e numa nota de qualidade, e deixa o rascunho no Gmail. Lead sem site e sem e-mail recebe uma mensagem de WhatsApp pronta: você clica no link e envia do seu celular.</td></tr>
     <tr><td><span class="cmd">/respostas</span></td><td>Lê o Gmail e move sozinho no painel quem respondeu. Dica: peça pro Claude agendar todo dia às 9h.</td></tr>
     <tr><td><span class="cmd">/followup</span></td><td>3+ dias sem resposta? Gera o lembrete gentil (1 por cliente, nunca repete).</td></tr>
     <tr><td><span class="cmd">/contrato</span></td><td>Fechou? Gera o contrato em folha imprimível + Word travado (cliente só preenche onde você deixou) e o rascunho no Gmail.</td></tr>
@@ -135,6 +137,8 @@
   <p>A checklist anti-spam do /proposta existe pra isso: 1 link só, sem palavras de vendedor, sem anexo, assunto-pergunta personalizado, envio 1 a 1 da sua conta. Mantenha poucos envios por dia — padrão humano.</p>
   <h3>O lado "Antes" do comparador fica em branco</h3>
   <p>Alguns sites antigos bloqueiam visualização embutida. Use o link "abrir ↗" no cabeçalho da coluna.</p>
+  <h3>O que significam a pontuação e a faixa?</h3>
+  <p>A <b>pontuação</b> (0 a 100) mede onde o paciente se perde: quem quis marcar e não achou o WhatsApp pesa mais; quem escolheu outra clínica por causa das avaliações pesa menos; quem nem achou o negócio na busca pesa pouco. A <b>faixa</b> diz se o negócio tem fôlego para pagar (A: vários sinais, como anúncio rodando, equipe, anos de casa). Comece pela faixa A, da maior pontuação para a menor.</p>
   <h3>O /video não conseguiu gerar o vídeo</h3>
   <p>O ambiente do Claude às vezes não abre o site do cliente ou não consegue baixar o navegador que grava o vídeo. Nesse caso ele deixa tudo preparado e pede: dê <b>dois cliques em <code>gerar-videos.bat</code></b> (no Mac, <code>gerar-videos.command</code>) na sua pasta. Na primeira vez ele instala as ferramentas (precisa do Node.js) e depois grava todos os vídeos pendentes, um a um. Avise o Claude quando terminar, para ele conferir os vídeos.</p>
   <h3>Por que o vídeo não tem música?</h3>

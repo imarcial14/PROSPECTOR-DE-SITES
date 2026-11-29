@@ -21,6 +21,7 @@ Colete:
 - **Cidade/região padrão**.
 - **Leads qualificados por busca**: padrão 10.
 - **Ofertas**: quais leads buscar. Padrão: as duas — `redesign` (tem site ruim, proposta por e-mail) e `zero` (não tem site próprio, proposta por WhatsApp ou e-mail). Alternativas: só redesign, ou só site do zero.
+- **Chave da API do Google Places (opcional)**: deixa a busca mais rápida e dentro dos termos do Google, que proíbem raspar o Maps com robô. Precisa de um projeto no Google Cloud com faturamento ativo e a "Places API (New)" ligada; a cota grátis mensal cobre muitas buscas. Sem chave, a prospecção segue pelo navegador, perfil a perfil. Grave em `prospeccao.placesApiKey`; nunca mostre a chave no chat.
 - **Modo de envio da proposta**: padrão "criar rascunho no Gmail para revisão" (recomendado). Alternativa: enviar direto.
 
 ## 4. Onde publicar as prévias
@@ -62,7 +63,7 @@ Salve tudo em `prospector-config.json` na pasta conectada, neste formato:
 ```json
 {
   "assinatura": { "nome": "", "apresentacao": "", "whatsapp": "" },
-  "prospeccao": { "nichos": ["nutricionistas", "psicologos", "advogados", "psiquiatras"], "cidade": "", "leadsPorBusca": 10, "ofertas": ["redesign", "zero"] },
+  "prospeccao": { "nichos": ["nutricionistas", "psicologos", "advogados", "psiquiatras"], "cidade": "", "leadsPorBusca": 10, "ofertas": ["redesign", "zero"], "placesApiKey": "" },
   "envio": { "modo": "rascunho" },
   "publicacao": { "provedor": "netlify" },
   "netlify": { "siteNome": "", "dominio": "", "token": "", "pastaBase": "clientes", "limiteDeploysMes": "15" },

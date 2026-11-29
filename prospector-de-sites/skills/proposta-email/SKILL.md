@@ -10,20 +10,22 @@ O e-mail NÃO vende — ele desperta curiosidade e prova trabalho feito. O fecha
 ## Princípios
 
 1. **Rapport primeiro.** Abrir com elogio ESPECÍFICO e verificável: a nota no Google, uma avaliação real citada, uma credencial do site. Nunca elogio genérico.
-2. **A dor sem ofensa.** Apontar 1-2 defeitos objetivos do site atual como oportunidade ("notei que no celular o site fica difícil de ler"), nunca como crítica ao profissional.
-3. **A prova antes do pedido.** O trabalho JÁ está feito e no ar. O link é a proposta.
-4. **Zero preço.** Preço só na conversa que a resposta abre.
-5. **Zero pressão.** Sem urgência falsa, sem "últimas vagas". Um único CTA: dar uma olhada e responder o que achou.
-6. **Curto.** 120-180 palavras. Profissional ocupado não lê e-mail longo de desconhecido.
-7. **Origem declarada e saída fácil.** O destinatário não pediu esse e-mail. Dizer de onde veio o contato e como não receber mais é obrigatório — uma linha, no fim, antes da assinatura. Isso não é formalidade jurídica enfeitando o rodapé: quem sabe de onde você veio confia mais, e quem pode sair sem esforço não clica em "marcar como spam" — que é o que de fato destrói a reputação do remetente. Transparência aqui protege a entrega dos próximos e-mails.
+2. **Uma coisa só, sem ofensa.** O e-mail aponta UM problema: o **problema principal** do lead (campo Motivo, com a Evidência ao lado, vindos da pontuação do `/prospectar`). Ele precisa passar em quatro testes: (a) o dono vê em 10 segundos no próprio celular; (b) faz perder paciente de um jeito que ele concordaria em voz alta; (c) a página nova já resolve; (d) dá para mostrar que funcionou em ~30 dias com um número que ele confia. Falhou no (d)? Escolha outro — "o site parece antigo" e "não aparece no ChatGPT" sozinhos falham. Diga como oportunidade, nunca como crítica ao profissional. Lista de problemas não vende: um problema circulado, sim.
+3. **As palavras dele.** A evidência mais forte é a diferença entre o que ele promete e o que a página mostra, porque ele escreveu as duas metades: cite o anúncio dele (Biblioteca de Anúncios da Meta, Central de Transparência do Google), o perfil ("Agende online") ou o próprio site, entre aspas. Avaliação só se o problema for avaliação: a primeira linha e a data, para mostrar a lacuna, nunca para constranger.
+4. **A prova antes do pedido.** O trabalho JÁ está feito e no ar. O link é a proposta.
+5. **Plano de prova.** Uma frase dizendo como os dois vão saber que funcionou, com um número que ele já confia. Padrão: os botões da página nova mandam "Vim pelo site" no WhatsApp (a skill `redesign-premium` já preenche essa mensagem), então dá para contar quantos pacientes chegam por ela. Nunca prometa resultado.
+6. **Zero preço.** Preço só na conversa que a resposta abre.
+7. **Zero pressão.** Sem urgência falsa, sem "últimas vagas". Um único CTA: dar uma olhada e responder o que achou.
+8. **Curto.** 120-180 palavras. Profissional ocupado não lê e-mail longo de desconhecido.
+9. **Origem declarada e saída fácil.** O destinatário não pediu esse e-mail. Dizer de onde veio o contato e como não receber mais é obrigatório — uma linha, no fim, antes da assinatura. Isso não é formalidade jurídica enfeitando o rodapé: quem sabe de onde você veio confia mais, e quem pode sair sem esforço não clica em "marcar como spam" — que é o que de fato destrói a reputação do remetente. Transparência aqui protege a entrega dos próximos e-mails.
 
 ## Estrutura
 
-- **Assunto**: pergunta pessoal e específica, ≤ 60 caracteres, sem cara de marketing. Ex.: `Dra. [Nome], posso te mostrar uma coisa sobre seu site?` ou `Preparei algo para a [Clínica X]`.
-- **Parágrafo 1**: quem encontrou + elogio específico (avaliações/credencial).
-- **Parágrafo 2**: observação sobre o site atual (1-2 pontos objetivos).
+- **Assunto**: a coisa dele, em poucas palavras, ou uma frase pessoal — ≤ 60 caracteres, sem cara de marketing. Ex.: `o WhatsApp no site da [Clínica X]`, `o site da [Clínica X] no celular`, `Preparei algo para a [Clínica X]`. Nunca "Pergunta rápida", nunca "Re:" falso.
+- **Parágrafo 1**: quem você é em meia frase + elogio específico (avaliações/credencial).
+- **Parágrafo 2**: a **uma coisa só**, com a evidência nas palavras dele e o que ela custa em uma frase sobre um paciente (nunca estatística, nunca "você perde R$ X").
 - **Parágrafo 3**: "preparei uma nova versão, já no ar" + O ÚNICO LINK do e-mail: a página-capa (`.../proposta.html`), que mostra antes e depois lado a lado. Se a capa não existir, linkar a página nova direto.
-- **Parágrafo 4**: CTA — abrir no celular também, responder com a impressão.
+- **Parágrafo 4**: o plano de prova em uma frase + CTA — abrir no celular, responder com a impressão.
 - **Linha de origem e saída** (OBRIGATÓRIA, uma linha só, antes da assinatura): onde o contato foi encontrado + como sair. Escrever no mesmo tom humano do resto do e-mail, nunca em juridiquês nem em fonte menor. Modelos:
   - `Achei seu contato no site da [nome do negócio]. Se preferir não receber mais e-mails meus, é só responder "sair" que eu não escrevo de novo.`
   - `Cheguei até você pelo perfil da [negócio] no Google. Se não for do seu interesse, responde "sair" que eu tiro seu contato da minha lista.`
@@ -46,6 +48,14 @@ Revise o e-mail pronto contra CADA item; se falhar em qualquer um, reescreva ant
 - [ ] **Remetente = conta Gmail pessoal ativa do usuário** (já tem SPF/DKIM do Google). Nunca sugerir disparo em massa: os envios são 1 a 1, poucos por dia — padrão humano.
 - [ ] **Linha de origem e saída presente**, antes da assinatura, dizendo onde o contato foi encontrado e como pedir para não receber mais. Sem ela, o rascunho NÃO é criado. Não vale colocar em fonte menor, em cinza claro nem depois da assinatura como rodapé jurídico — é uma frase normal do e-mail.
 - [ ] **Lead conferido contra `nao-contatar.md`** (ver seção abaixo). Se o e-mail, o domínio ou o nome do negócio estiver lá, PARE: não escreva, não crie rascunho, e avise o usuário que esse lead pediu para não ser contatado.
+
+## Para quem escrever
+
+Antes de escrever para um lead de faixa A ou B, carregue `references/achar-o-dono.md`: o dono (ou quem assina as respostas no Google), com a confiança anotada — confirmado, provável ou palpite. Palpite vira "Olá," sem nome. O contato é sempre um que o negócio publicou; nunca um e-mail adivinhado.
+
+## Portão de qualidade (silencioso — rodar depois da checklist anti-spam)
+
+Carregue `references/rubrica-email.md` antes da primeira nota da sessão. Dê nota de 1 a 5 em cinco dimensões — específico, evidência, uma coisa só, prova, simples — e só crie o rascunho com **21 de 25 e nada abaixo de 4**. Abaixo disso, reescreva a mais fraca e dê nota de novo, até 3 vezes. O usuário vê só o e-mail aprovado, sem as notas. As regras de honestidade da rubrica (nada de fingir ser paciente ou indicação, nada de resultado emprestado, só o que se confere) são passa-ou-não-passa: falhou em uma, não há rascunho.
 
 ## Oferta "site do zero" (lead sem site próprio)
 
@@ -106,5 +116,20 @@ O link do e-mail leva à página-capa gerada no `/publicar`: `references/capa-pr
 
 ## Depois do envio
 
-Registrar no banco/`leads.md` (status + data) e no dashboard. As respostas são verificadas pelo comando `/respostas` (Gmail via conector) — sugira ao usuário agendar a verificação diária. Follow-up pelo `/followup` após 3+ dias úteis sem resposta (1 único follow-up por lead: curto, gentil, "conseguiu ver a página?").
+Registrar no banco/`leads.md` (status + data) e no dashboard. As respostas são verificadas pelo comando `/respostas` (Gmail via conector) — sugira ao usuário agendar a verificação diária. Follow-up pelo `/followup` após 3+ dias úteis sem resposta.
+
+## O follow-up traz uma prova nova
+
+Um único follow-up por lead (regra do plugin) — e ele nunca é "só passando para lembrar". Ele acrescenta **uma evidência nova**, em 2 a 4 linhas, com o mesmo link da capa:
+
+- **O vídeo de prévia** (`/video`), se ainda não foi mandado — no WhatsApp, anexado; no e-mail, não (anexo é proibido): aí use uma das outras.
+- **Uma linha da auditoria** (`/auditar`): "rodei uma checagem rápida no site atual: o link de agendamento do menu dá erro." Só o que foi conferido.
+- **Quem faz certo, sem falar mal**: "a [outra clínica da cidade] mostra o WhatsApp logo no topo" — fato, nunca crítica ao concorrente nem ao fornecedor atual dele.
+
+## Quando ele responder
+
+- **"Quanto custa?"** — o preço (o do usuário), o escopo e o plano de prova, em uma linha cada.
+- **"Quem é você?"** — uma linha sobre com quem você trabalha e um resultado real, se houver. Nunca um emprestado.
+- **"Já tenho alguém que cuida disso."** — agradecer e oferecer mandar a prévia para essa pessoa. Nunca criticar o fornecedor.
+- **"O que mais você faz?"** — carregue `references/cardapio-correcoes.md` e ofereça **um** item, o mais perto do WhatsApp, com o número de antes e o de depois.
 

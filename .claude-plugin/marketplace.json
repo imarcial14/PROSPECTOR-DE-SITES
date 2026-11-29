@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Prospector de Sites (fork de ArrecheNeto/PROSPECTOR-DE-SITES) com publicação grátis no Netlify, referências visuais por nicho e oferta de site do zero para quem não tem site e vídeo de prévia antes/depois para o WhatsApp",
-    "version": "2.4.0"
+    "version": "2.5.0"
   },
   "plugins": [
     {
       "name": "prospector-de-sites",
       "source": "./prospector-de-sites",
-      "description": "Prospecção semi-automática com CRM local: encontra negócios bem avaliados com sites ruins (ou sem site próprio) no Google Maps, redesenha (ou cria do zero) as páginas com estética premium guiada por referências visuais (editor visual + comparador antes/depois), publica as prévias de graça no Netlify ou na HostGator (publicador automático + HTTPS), gera vídeo de antes e depois para o WhatsApp, envia proposta anti-spam com página-capa via Gmail, faz follow-up, lê as respostas e gera contrato em Word travado. Comece pelo /setup.",
+      "description": "Prospecção semi-automática com CRM local: encontra negócios bem avaliados com sites ruins (ou sem site próprio) no Google Maps, redesenha (ou cria do zero) as páginas com estética premium guiada por referências visuais (editor visual + comparador antes/depois), publica as prévias de graça no Netlify ou na HostGator (publicador automático + HTTPS), pontua os leads e acha o problema principal com evidência, audita o site atual, gera vídeo de antes e depois para o WhatsApp, envia proposta anti-spam com página-capa via Gmail, faz follow-up, lê as respostas e gera contrato em Word travado. Comece pelo /setup.",
       "author": {
         "name": "Helio Arreche · adaptação Iran Marcial"
       },

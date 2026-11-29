@@ -72,7 +72,7 @@ O lead precisa estar com a página nova pronta (`sites/[slug]/[slug].html`). Dep
 
 **Regras dos textos (as mesmas da proposta):**
 
-- **Nada inventado.** Os avisos descrevem o que aparece na captura do site atual e o defeito apontado na prospecção. Os destaques descrevem o que EXISTE na página nova (não escreva "Agenda pelo WhatsApp" se a página não tem botão de WhatsApp).
+- **Nada inventado.** Os avisos descrevem o que aparece na captura do site atual e o defeito apontado na prospecção. O **aviso 1 é o problema principal** do lead (campo Motivo), encurtado — é a mesma "uma coisa só" da proposta, então vídeo e mensagem contam a mesma história. Os destaques descrevem o que EXISTE na página nova (não escreva "Agenda pelo WhatsApp" se a página não tem botão de WhatsApp).
 - **Dor sem ofensa:** fatos curtos ("Texto cortado na tela"), nunca "site horrível" nem "você perde pacientes".
 - **Zero preço, zero urgência.**
 - **Limites de tamanho** (o `preparar` recusa se passar): títulos até 60 caracteres, avisos até 30, destaques até 34, ponte até 28, fechamento até 60, convite até 72, assinatura até 48.
